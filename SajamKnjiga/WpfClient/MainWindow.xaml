@@ -31,9 +31,9 @@
         <!-- Ovde će Lana sutra dodati TOOLBAR (tačka 8.7) -->
         <Border DockPanel.Dock="Top" Height="36" Background="#F3F3F3" BorderBrush="#DDD" BorderThickness="0,0,0,1">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0">
-                <Button Content="+ Dodaj" Width="75" Margin="0,0,6,0" Click="MenuNew_Click"/>
-                <Button Content="✎ Izmeni" Width="75" Margin="0,0,6,0" Click="MenuEdit_Click"/>
-                <Button Content="🗑 Obriši" Width="75" Click="MenuDelete_Click"/>
+                <Button Content="+ Dodaj" Width="85" Margin="0,0,6,0" Click="MenuNew_Click"/>
+                <Button Content="✎ Izmeni" Width="85" Margin="0,0,6,0" Click="MenuEdit_Click"/>
+                <Button Content="🗑 Obriši" Width="85" Click="MenuDelete_Click"/>
             </StackPanel>
         </Border>
 
