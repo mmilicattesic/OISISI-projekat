@@ -70,8 +70,8 @@ namespace WpfClient
         {
             if (MainTabControl.SelectedIndex == 0)
             {
-               // var win = new View.DodajPosetiocaWindow(_posetilacController) { Owner = this };
-                //win.ShowDialog();
+                var win = new View.DodajPosetiocaWindow(_posetilacController) { Owner = this };
+                win.ShowDialog();
             }
         }
 
@@ -79,7 +79,7 @@ namespace WpfClient
         {
             if (MainTabControl.SelectedIndex == 0 && PosetiociGrid.SelectedItem is PosetilacDTO selected)
             {
-                //var win = new View.IzmeniPosetiocaWindow(_posetilacController, selected) { Owner = this };
+               // var win = new View.IzmeniPosetiocaWindow(_posetilacController, selected) { Owner = this };
                 //win.ShowDialog();
             }
             else if (MainTabControl.SelectedIndex == 0)

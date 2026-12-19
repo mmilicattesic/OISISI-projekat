@@ -1,9 +1,81 @@
 ﻿<Application x:Class="WpfClient.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:WpfClient"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <!-- Paleta: Baby Pink & Baby Purple -->
+        <SolidColorBrush x:Key="BabyPinkLight" Color="#FFF0F6"/>
+        <SolidColorBrush x:Key="BabyPink" Color="#FFD6E7"/>
+        <SolidColorBrush x:Key="BabyPurpleLight" Color="#F3E8FF"/>
+        <SolidColorBrush x:Key="BabyPurple" Color="#E2CFEA"/>
+        <SolidColorBrush x:Key="AccentPurple" Color="#A67DB8"/>
+        <SolidColorBrush x:Key="DarkText" Color="#3D2645"/>
+
+        <!-- Pozadina svih prozora -->
+        <Style TargetType="Window">
+            <Setter Property="Background" Value="{StaticResource BabyPinkLight}"/>
+            <Setter Property="Foreground" Value="{StaticResource DarkText}"/>
+        </Style>
+
+        <!-- Menu Bar -->
+        <Style TargetType="Menu">
+            <Setter Property="Background" Value="{StaticResource BabyPink}"/>
+            <Setter Property="Foreground" Value="{StaticResource DarkText}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <!-- Status Bar -->
+        <Style TargetType="StatusBar">
+            <Setter Property="Background" Value="{StaticResource BabyPurple}"/>
+            <Setter Property="Foreground" Value="{StaticResource DarkText}"/>
+        </Style>
+
+        <!-- TabControl -->
+        <Style TargetType="TabControl">
+            <Setter Property="Background" Value="{StaticResource BabyPinkLight}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AccentPurple}"/>
+        </Style>
+
+        <Style TargetType="TabItem">
+            <Setter Property="Background" Value="{StaticResource BabyPurpleLight}"/>
+            <Setter Property="Foreground" Value="{StaticResource DarkText}"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <!-- DataGrid (tabele) -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="{StaticResource BabyPinkLight}"/>
+            <Setter Property="Foreground" Value="{StaticResource DarkText}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AccentPurple}"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource BabyPurple}"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{StaticResource BabyPurple}"/>
+            <Setter Property="Foreground" Value="{StaticResource DarkText}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="6,4"/>
+        </Style>
+
+        <!-- Dugmići (za sve buduće forme) -->
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource BabyPink}"/>
+            <Setter Property="Foreground" Value="{StaticResource DarkText}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AccentPurple}"/>
+            <Setter Property="Padding" Value="12,5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <!-- Polja za unos -->
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="{StaticResource DarkText}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AccentPurple}"/>
+            <Setter Property="Padding" Value="4,2"/>
+        </Style>
     </Application.Resources>
 </Application>
