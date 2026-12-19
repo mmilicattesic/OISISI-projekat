@@ -37,13 +37,19 @@ namespace WpfClient.Controllers
             var existing = _service.GetById(dto.Id);
             if (existing == null) return;
 
-            var adresa = existing.Adresa ?? new Adresa();
+            var adresa = (existing.AdresaId > 0 ? _adresaDao.GetById(existing.AdresaId) : null)
+                         ?? existing.Adresa
+                         ?? new Adresa();                
+
             adresa.Ulica = ulica;
             adresa.Broj = broj;
             adresa.Grad = grad;
             adresa.Drzava = drzava;
 
             var updated = dto.ToModel(adresa);
+            updated.AdresaId = adresa.Id;
+            updated.Adresa = adresa;
+
             _service.Update(updated, adresa);
             NotifyObservers();
         }
@@ -53,5 +59,13 @@ namespace WpfClient.Controllers
             _service.Delete(id);
             NotifyObservers();
         }
+
+        public Adresa? GetAdresaById(int? adresaId)
+        {
+            if (adresaId == null) return null;
+            return _adresaDao.GetById(adresaId.Value);
+        }
+
+
     }
 }
