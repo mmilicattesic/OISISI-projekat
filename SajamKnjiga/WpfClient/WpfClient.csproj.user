@@ -5,5 +5,8 @@
     <Compile Update="View\DodajPosetiocaWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="View\IzmeniPosetioca.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
   </ItemGroup>
 </Project>
