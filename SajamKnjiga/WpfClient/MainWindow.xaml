@@ -1,12 +1,75 @@
 ﻿<Window x:Class="WpfClient.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:WpfClient"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Sajam knjiga"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- MENU BAR (tačka 8.6) -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="File">
+                <MenuItem Header="New" Click="MenuNew_Click"/>
+                <MenuItem Header="Save" Click="MenuSave_Click"/>
+                <Separator/>
+                <MenuItem Header="Open">
+                    <MenuItem Header="Posetioci" Click="OpenPosetioci_Click"/>
+                    <MenuItem Header="Knjige" Click="OpenKnjige_Click"/>
+                    <MenuItem Header="Autori" Click="OpenAutori_Click"/>
+                    <MenuItem Header="Izdavači" Click="OpenIzdavaci_Click"/>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="Close" Click="MenuClose_Click"/>
+            </MenuItem>
+            <MenuItem Header="Edit">
+                <MenuItem Header="Edit" Click="MenuEdit_Click"/>
+                <MenuItem Header="Delete" Click="MenuDelete_Click"/>
+            </MenuItem>
+            <MenuItem Header="Help">
+                <MenuItem Header="About" Click="MenuAbout_Click"/>
+            </MenuItem>
+        </Menu>
 
-    </Grid>
+        <!-- Ovde će Lana sutra dodati TOOLBAR (tačka 8.7) -->
+        <Border DockPanel.Dock="Top" Height="36" Background="#F3F3F3" BorderBrush="#DDD" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0">
+                <Button Content="+ Dodaj" Width="75" Margin="0,0,6,0" Click="MenuNew_Click"/>
+                <Button Content="✎ Izmeni" Width="75" Margin="0,0,6,0" Click="MenuEdit_Click"/>
+                <Button Content="🗑 Obriši" Width="75" Click="MenuDelete_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- STATUS BAR (tačka 8.8) -->
+        <StatusBar DockPanel.Dock="Bottom" Height="26">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusTabText" Text="Sajam knjiga - Posetioci"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock x:Name="StatusClockText"/>
+            </StatusBarItem>
+        </StatusBar>
+
+        <!-- CENTRALNI PANEL SA TABOVIMA (tačka 8.5) -->
+        <TabControl x:Name="MainTabControl" SelectionChanged="MainTabControl_SelectionChanged" Margin="6">
+            <TabItem Header="Posetioci">
+                <DataGrid x:Name="PosetiociGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          Margin="4">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Broj članske karte" Binding="{Binding BrojClanskeKarte}" Width="*"/>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
+                        <DataGridTextColumn Header="Adresa" Binding="{Binding AdresaPrikaz}" Width="1.5*"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="0.8*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Autori">
+                <TextBlock Text="Autori - biće dodato na sledećoj grani" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </TabItem>
+            <TabItem Header="Knjige">
+                <TextBlock Text="Knjige - biće dodato na sledećoj grani" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
 </Window>
