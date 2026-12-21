@@ -1,0 +1,80 @@
+﻿<Window x:Class="WpfClient.View.IzmeniAutoraWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Izmena autora"
+        Height="600" Width="480"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TabControl Grid.Row="0" x:Name="AutorTabControl">
+            <TabItem Header="Informacije">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="Ime *" VerticalAlignment="Center" Margin="0,5"/>
+                        <TextBox x:Name="ImeTextBox" Grid.Row="0" Grid.Column="1" Margin="0,5" TextChanged="Field_TextChanged"/>
+
+                        <TextBlock Grid.Row="1" Text="Prezime *" VerticalAlignment="Center" Margin="0,5"/>
+                        <TextBox x:Name="PrezimeTextBox" Grid.Row="1" Grid.Column="1" Margin="0,5" TextChanged="Field_TextChanged"/>
+
+                        <TextBlock Grid.Row="2" Text="Datum rođenja *" VerticalAlignment="Center" Margin="0,5"/>
+                        <DatePicker x:Name="DatumRodjenjaPicker" Grid.Row="2" Grid.Column="1" Margin="0,5" SelectedDateChanged="Date_Changed"/>
+
+                        <TextBlock Grid.Row="3" Text="Telefon *" VerticalAlignment="Center" Margin="0,5"/>
+                        <TextBox x:Name="TelefonTextBox" Grid.Row="3" Grid.Column="1" Margin="0,5" TextChanged="Field_TextChanged"/>
+
+                        <TextBlock Grid.Row="4" Text="E-mail *" VerticalAlignment="Center" Margin="0,5"/>
+                        <TextBox x:Name="EmailTextBox" Grid.Row="4" Grid.Column="1" Margin="0,5" TextChanged="Field_TextChanged"/>
+
+                        <TextBlock Grid.Row="5" Text="Broj lične karte *" VerticalAlignment="Center" Margin="0,5"/>
+                        <TextBox x:Name="BrojLicneKarteTextBox" Grid.Row="5" Grid.Column="1" Margin="0,5" TextChanged="Field_TextChanged"/>
+
+                        <TextBlock Grid.Row="6" Text="Godine iskustva *" VerticalAlignment="Center" Margin="0,5"/>
+                        <TextBox x:Name="IskustvoTextBox" Grid.Row="6" Grid.Column="1" Margin="0,5" TextChanged="Field_TextChanged"/>
+
+                        <TextBlock Grid.Row="7" Text="Ulica *" VerticalAlignment="Center" Margin="0,5"/>
+                        <TextBox x:Name="UlicaTextBox" Grid.Row="7" Grid.Column="1" Margin="0,5" TextChanged="Field_TextChanged"/>
+
+                        <TextBlock Grid.Row="8" Text="Broj *" VerticalAlignment="Center" Margin="0,5"/>
+                        <TextBox x:Name="BrojTextBox" Grid.Row="8" Grid.Column="1" Margin="0,5" TextChanged="Field_TextChanged"/>
+
+                        <TextBlock Grid.Row="9" Text="Grad *" VerticalAlignment="Center" Margin="0,5"/>
+                        <TextBox x:Name="GradTextBox" Grid.Row="9" Grid.Column="1" Margin="0,5" TextChanged="Field_TextChanged"/>
+
+                        <TextBlock Grid.Row="10" Text="Država *" VerticalAlignment="Center" Margin="0,5"/>
+                        <TextBox x:Name="DrzavaTextBox" Grid.Row="10" Grid.Column="1" Margin="0,5" TextChanged="Field_TextChanged"/>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button x:Name="PotvrdiButton" Content="Potvrdi" MinWidth="90" Margin="0,0,10,0"
+                    IsEnabled="False" Click="Potvrdi_Click"/>
+            <Button Content="Odustani" MinWidth="90" Click="Odustani_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
