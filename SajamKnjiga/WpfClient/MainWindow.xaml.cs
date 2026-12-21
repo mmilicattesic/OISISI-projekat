@@ -88,6 +88,11 @@ namespace WpfClient
                 var win = new View.DodajPosetiocaWindow(_posetilacController) { Owner = this };
                 win.ShowDialog();
             }
+            else if (MainTabControl.SelectedIndex == 1)
+            {
+                var win = new View.DodajAutoraWindow(_autorController) { Owner = this };
+                win.ShowDialog();
+            }
         }
 
         private void MenuEdit_Click(object sender, RoutedEventArgs e)
@@ -100,6 +105,15 @@ namespace WpfClient
             else if (MainTabControl.SelectedIndex == 0)
             {
                 MessageBox.Show("Izaberite posetioca za izmenu.", "Upozorenje");
+            }
+            else if (MainTabControl.SelectedIndex == 1 && AutoriGrid.SelectedItem is AutorDTO selectedAutor)
+            {
+                var win = new View.IzmeniAutoraWindow(_autorController, selectedAutor) { Owner = this };
+                win.ShowDialog();
+            }
+            else if (MainTabControl.SelectedIndex == 1)
+            {
+                MessageBox.Show("Izaberite autora za izmenu.", "Upozorenje");
             }
         }
 
@@ -119,6 +133,22 @@ namespace WpfClient
             else if (MainTabControl.SelectedIndex == 0)
             {
                 MessageBox.Show("Izaberite posetioca za brisanje.", "Upozorenje");
+            }
+            else if (MainTabControl.SelectedIndex == 1 && AutoriGrid.SelectedItem is AutorDTO selectedAutor)
+            {
+                var res = MessageBox.Show(
+                    "Da li ste sigurni da želite da obrišete autora?",
+                    "Brisanje autora",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (res == MessageBoxResult.Yes && !_autorController.Delete(selectedAutor.Id))
+                    MessageBox.Show("Brisanje autora nije uspelo.", "Greška",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            else if (MainTabControl.SelectedIndex == 1)
+            {
+                MessageBox.Show("Izaberite autora za brisanje.", "Upozorenje");
             }
         }
     }
