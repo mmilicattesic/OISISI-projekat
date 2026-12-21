@@ -14,7 +14,9 @@ namespace WpfClient
     public partial class MainWindow : Window, IObserver
     {
         private readonly PosetilacController _posetilacController;
+        private readonly AutorController _autorController;
         public ObservableCollection<PosetilacDTO> Posetioci { get; set; } = new ObservableCollection<PosetilacDTO>();
+        public ObservableCollection<AutorDTO> Autori { get; set; } = new ObservableCollection<AutorDTO>();
 
         public MainWindow()
         {
@@ -30,11 +32,20 @@ namespace WpfClient
             var knjigaDao = new KnjigaDao(autorDao);
             var posetilacDao = new PosetilacDao(adresaDao);
             var kupovinaDao = new KupovinaDao(posetilacDao, knjigaDao);
+            var izdavacDao = new IzdavacDao(autorDao);
+            knjigaDao.ConnectPublishers(izdavacDao);
+            posetilacDao.ConnectWishLists(knjigaDao);
+
             var posetilacService = new PosetilacService(posetilacDao, adresaDao, kupovinaDao, knjigaDao);
+            var autorService = new AutorService(autorDao, adresaDao, knjigaDao, izdavacDao);
+
             _posetilacController = new PosetilacController(posetilacService, adresaDao);
             _posetilacController.Subscribe(this);
+            _autorController = new AutorController(autorService);
+            _autorController.Subscribe(this);
 
             PosetiociGrid.ItemsSource = Posetioci;
+            AutoriGrid.ItemsSource = Autori;
             Update();
 
             // Sat u Status Bar-u (tačka 8.8)
@@ -49,6 +60,10 @@ namespace WpfClient
             Posetioci.Clear();
             foreach (var p in _posetilacController.GetAll())
                 Posetioci.Add(p);
+
+            Autori.Clear();
+            foreach (var a in _autorController.GetAll())
+                Autori.Add(a);
         }
 
         private void MainTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
