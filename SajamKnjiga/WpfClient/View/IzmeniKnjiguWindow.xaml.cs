@@ -4,17 +4,26 @@ using WpfClient.DTO;
 
 namespace WpfClient.View
 {
-    public partial class DodajKnjiguWindow : Window
+    public partial class IzmeniKnjiguWindow : Window
     {
         private readonly KnjigaController _controller;
+        private readonly KnjigaDTO _knjiga;
 
-        public DodajKnjiguWindow(KnjigaController controller)
+        public IzmeniKnjiguWindow(KnjigaController controller, KnjigaDTO knjiga)
         {
             InitializeComponent();
             _controller = controller;
+            _knjiga = knjiga;
+
+            IsbnTextBox.Text = knjiga.Isbn;
+            NazivTextBox.Text = knjiga.Naziv;
+            ZanrTextBox.Text = knjiga.Zanr;
+            GodinaTextBox.Text = knjiga.GodinaIzdanja.ToString();
+            CenaTextBox.Text = knjiga.Cena.ToString();
+            BrojStranaTextBox.Text = knjiga.BrojStrana.ToString();
         }
 
-        private void Potvrdi_Click(object sender, RoutedEventArgs e)
+        private void Sacuvaj_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(IsbnTextBox.Text) ||
                 string.IsNullOrWhiteSpace(NazivTextBox.Text) ||
@@ -27,17 +36,14 @@ namespace WpfClient.View
                 return;
             }
 
-            var dto = new KnjigaDTO
-            {
-                Isbn = IsbnTextBox.Text.Trim(),
-                Naziv = NazivTextBox.Text.Trim(),
-                Zanr = ZanrTextBox.Text.Trim(),
-                GodinaIzdanja = godina,
-                Cena = cena,
-                BrojStrana = brojStrana
-            };
+            _knjiga.Isbn = IsbnTextBox.Text.Trim();
+            _knjiga.Naziv = NazivTextBox.Text.Trim();
+            _knjiga.Zanr = ZanrTextBox.Text.Trim();
+            _knjiga.GodinaIzdanja = godina;
+            _knjiga.Cena = cena;
+            _knjiga.BrojStrana = brojStrana;
 
-            _controller.Add(dto);
+            _controller.Update(_knjiga);
             DialogResult = true;
             Close();
         }

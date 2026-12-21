@@ -15,8 +15,11 @@ namespace WpfClient
     {
         private readonly PosetilacController _posetilacController;
         private readonly AutorController _autorController;
+        private readonly KnjigaController _knjigaController;
+
         public ObservableCollection<PosetilacDTO> Posetioci { get; set; } = new ObservableCollection<PosetilacDTO>();
         public ObservableCollection<AutorDTO> Autori { get; set; } = new ObservableCollection<AutorDTO>();
+        public ObservableCollection<KnjigaDTO> Knjige { get; set; } = new ObservableCollection<KnjigaDTO>();
 
         public MainWindow()
         {
@@ -38,14 +41,18 @@ namespace WpfClient
 
             var posetilacService = new PosetilacService(posetilacDao, adresaDao, kupovinaDao, knjigaDao);
             var autorService = new AutorService(autorDao, adresaDao, knjigaDao, izdavacDao);
+            var knjigaService = new KnjigaService(knjigaDao, autorDao, kupovinaDao, posetilacDao);
 
             _posetilacController = new PosetilacController(posetilacService, adresaDao);
             _posetilacController.Subscribe(this);
             _autorController = new AutorController(autorService);
             _autorController.Subscribe(this);
+            _knjigaController = new KnjigaController(knjigaService);
+            _knjigaController.Subscribe(this);
 
             PosetiociGrid.ItemsSource = Posetioci;
             AutoriGrid.ItemsSource = Autori;
+            KnjigeGrid.ItemsSource = Knjige;
             Update();
 
             // Sat u Status Bar-u (tačka 8.8)
@@ -64,6 +71,10 @@ namespace WpfClient
             Autori.Clear();
             foreach (var a in _autorController.GetAll())
                 Autori.Add(a);
+
+            Knjige.Clear();
+            foreach (var k in _knjigaController.GetAll())
+                Knjige.Add(k);
         }
 
         private void MainTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -93,6 +104,11 @@ namespace WpfClient
                 var win = new View.DodajAutoraWindow(_autorController) { Owner = this };
                 win.ShowDialog();
             }
+            else if (MainTabControl.SelectedIndex == 2)
+            {
+                var win = new View.DodajKnjiguWindow(_knjigaController) { Owner = this };
+                win.ShowDialog();
+            }
         }
 
         private void MenuEdit_Click(object sender, RoutedEventArgs e)
@@ -114,6 +130,15 @@ namespace WpfClient
             else if (MainTabControl.SelectedIndex == 1)
             {
                 MessageBox.Show("Izaberite autora za izmenu.", "Upozorenje");
+            }
+            else if (MainTabControl.SelectedIndex == 2 && KnjigeGrid.SelectedItem is KnjigaDTO selectedKnjiga)
+            {
+                var win = new View.IzmeniKnjiguWindow(_knjigaController, selectedKnjiga) { Owner = this };
+                win.ShowDialog();
+            }
+            else if (MainTabControl.SelectedIndex == 2)
+            {
+                MessageBox.Show("Izaberite knjigu za izmenu.", "Upozorenje");
             }
         }
 
@@ -149,6 +174,21 @@ namespace WpfClient
             else if (MainTabControl.SelectedIndex == 1)
             {
                 MessageBox.Show("Izaberite autora za brisanje.", "Upozorenje");
+            }
+            else if (MainTabControl.SelectedIndex == 2 && KnjigeGrid.SelectedItem is KnjigaDTO selectedKnjiga)
+            {
+                var res = MessageBox.Show(
+                    $"Da li ste sigurni da želite da obrišete knjigu '{selectedKnjiga.Naziv}'?",
+                    "Brisanje knjige",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (res == MessageBoxResult.Yes)
+                    _knjigaController.Delete(selectedKnjiga.Id);
+            }
+            else if (MainTabControl.SelectedIndex == 2)
+            {
+                MessageBox.Show("Izaberite knjigu za brisanje.", "Upozorenje");
             }
         }
     }
